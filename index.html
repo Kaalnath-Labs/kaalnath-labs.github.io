@@ -1,978 +1,1191 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Kaalnath Labs | Independent Engineering & Deep-Tech R&D</title>
-
-    <meta name="description"
-          content="Kaalnath Labs is an independent engineering and deep-tech R&D initiative exploring artificial intelligence, electronics, embedded systems, computing architectures, edge intelligence and telecommunications.">
-
-    <meta name="keywords"
-          content="Kaalnath Labs, Engineering Research, Deep Tech, Artificial Intelligence, Electronics, Embedded Systems, RISC-V, Edge AI, Telecommunications, Wireless Systems">
-
-    <meta name="author" content="Kaalnath Labs">
-
-    <meta name="theme-color" content="#08090b">
-
-    <meta property="og:title" content="Kaalnath Labs">
-    <meta property="og:description"
-          content="Independent Engineering & Deep-Tech Research. Research. Innovate. Build.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kaalnathlabs.github.io/">
-
-    <link rel="canonical" href="https://kaalnathlabs.github.io/">
-
-    <style>
-        /* =========================================
-           GLOBAL
-        ========================================= */
-
-        :root {
-            --background: #08090b;
-            --surface: #101216;
-            --surface-light: #15181e;
-            --border: rgba(255,255,255,0.09);
-            --text: #f1f2f4;
-            --muted: #9298a3;
-            --subtle: #626975;
-            --accent: #dce1e8;
-            --max-width: 1180px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-        }
-
-        body {
-            background: var(--background);
-            color: var(--text);
-            font-family: Inter, "Segoe UI", Arial, sans-serif;
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font: inherit;
-        }
-
-        .container {
-            width: min(90%, var(--max-width));
-            margin: auto;
-        }
-
-        .eyebrow {
-            color: var(--muted);
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        .section {
-            padding: 115px 0;
-            border-top: 1px solid var(--border);
-        }
-
-        .section-heading {
-            max-width: 700px;
-            margin-bottom: 55px;
-        }
-
-        .section-heading h2 {
-            font-size: clamp(32px, 5vw, 49px);
-            font-weight: 500;
-            letter-spacing: -1.8px;
-            line-height: 1.15;
-            margin-top: 17px;
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            margin-top: 20px;
-            max-width: 620px;
-            font-size: 15px;
-        }
-
-        /* =========================================
-           BACKGROUND DETAILS
-        ========================================= */
-
-        .ambient {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -1;
-            background:
-                radial-gradient(
-                    ellipse at 80% 10%,
-                    rgba(125,140,160,0.08),
-                    transparent 36%
-                ),
-                radial-gradient(
-                    ellipse at 5% 65%,
-                    rgba(100,110,130,0.045),
-                    transparent 35%
-                );
-        }
-
-        .grid-overlay {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.13;
-            background-image:
-                linear-gradient(
-                    rgba(255,255,255,0.025) 1px,
-                    transparent 1px
-                ),
-                linear-gradient(
-                    90deg,
-                    rgba(255,255,255,0.025) 1px,
-                    transparent 1px
-                );
-            background-size: 65px 65px;
-            mask-image: linear-gradient(
-                to bottom,
-                black,
-                transparent 85%
-            );
-        }
-
-        /* =========================================
-           NAVIGATION
-        ========================================= */
-
-        header {
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            background: rgba(8,9,11,0.82);
-            backdrop-filter: blur(18px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .navbar {
-            height: 78px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-        }
-
-        .brand-symbol {
-            width: 35px;
-            height: 35px;
-            display: grid;
-            place-items: center;
-            border: 1px solid rgba(255,255,255,0.35);
-            position: relative;
-            transform: rotate(45deg);
-        }
-
-        .brand-symbol::before {
-            content: "";
-            width: 13px;
-            height: 13px;
-            border: 2px solid #e5e9ef;
-            display: block;
-        }
-
-        .brand-name {
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 2.2px;
-        }
-
-        .brand-name span {
-            display: block;
-            color: var(--muted);
-            font-size: 9px;
-            font-weight: 500;
-            letter-spacing: 4px;
-            margin-top: -3px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            font-size: 12px;
-            color: #aeb3bc;
-            transition: color 0.25s;
-        }
-
-        .nav-links a:hover {
-            color: white;
-        }
-
-        .nav-contact {
-            border: 1px solid rgba(255,255,255,0.25);
-            padding: 10px 17px;
-            color: white !important;
-        }
-
-        .menu-toggle {
-            display: none;
-            border: 1px solid var(--border);
-            background: transparent;
-            color: white;
-            padding: 8px 12px;
-            cursor: pointer;
-        }
-
-        /* =========================================
-           HERO
-        ========================================= */
-
-        .hero {
-            min-height: 790px;
-            display: flex;
-            align-items: center;
-            padding: 150px 0 110px;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 900px;
-        }
-
-        .hero-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            border: 1px solid var(--border);
-            padding: 9px 15px;
-            color: #b5bbc5;
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 35px;
-        }
-
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #c6d0d9;
-            box-shadow: 0 0 12px rgba(220,230,240,0.5);
-        }
-
-        .hero h1 {
-            font-size: clamp(55px, 9vw, 108px);
-            line-height: 0.99;
-            letter-spacing: -6px;
-            font-weight: 500;
-        }
-
-        .hero h1 span {
-            display: block;
-            color: #858c97;
-        }
-
-        .hero-description {
-            max-width: 620px;
-            margin-top: 32px;
-            color: #a0a6b0;
-            font-size: 16px;
-            line-height: 1.9;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-top: 38px;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 13px 22px;
-            font-size: 12px;
-            letter-spacing: 0.5px;
-            transition: 0.25s;
-        }
-
-        .button-primary {
-            background: #e9edf2;
-            color: #101216;
-        }
-
-        .button-primary:hover {
-            background: white;
-            transform: translateY(-3px);
-        }
-
-        .button-secondary {
-            border: 1px solid var(--border);
-            color: #e1e4e9;
-        }
-
-        .button-secondary:hover {
-            border-color: rgba(255,255,255,0.45);
-            transform: translateY(-3px);
-        }
-
-        .hero-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: absolute;
-            bottom: 42px;
-            left: 5%;
-            right: 5%;
-            color: var(--subtle);
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        /* =========================================
-           ABOUT
-        ========================================= */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 0.85fr 1.15fr;
-            gap: 100px;
-        }
-
-        .about-side h3 {
-            font-size: 27px;
-            line-height: 1.4;
-            font-weight: 400;
-            letter-spacing: -0.6px;
-        }
-
-        .about-copy p {
-            color: var(--muted);
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .about-copy strong {
-            color: #e6e9ed;
-            font-weight: 500;
-        }
-
-        .about-facts {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-            margin-top: 35px;
-        }
-
-        .fact {
-            border: 1px solid var(--border);
-            background: rgba(255,255,255,0.015);
-            padding: 20px;
-        }
-
-        .fact strong {
-            display: block;
-            font-size: 22px;
-            font-weight: 500;
-        }
-
-        .fact span {
-            display: block;
-            color: var(--muted);
-            font-size: 11px;
-            margin-top: 5px;
-        }
-
-        /* =========================================
-           RESEARCH DOMAINS
-        ========================================= */
-
-        .domains-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            border-top: 1px solid var(--border);
-            border-left: 1px solid var(--border);
-        }
-
-        .domain-card {
-            min-height: 225px;
-            padding: 30px;
-            border-right: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            transition: background 0.3s, transform 0.3s;
-        }
-
-        .domain-card:hover {
-            background: var(--surface);
-        }
-
-        .domain-number {
-            font-size: 11px;
-            color: #777f8b;
-            letter-spacing: 2px;
-        }
-
-        .domain-card h3 {
-            font-size: 18px;
-            font-weight: 500;
-            margin-top: 35px;
-        }
-
-        .domain-card p {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 12px;
-            line-height: 1.8;
-        }
-
-        /* =========================================
-           ENGINEERING APPROACH
-        ========================================= */
-
-        .approach-list {
-            border-top: 1px solid var(--border);
-        }
-
-        .approach-item {
-            display: grid;
-            grid-template-columns: 80px 1fr 1.2fr;
-            gap: 30px;
-            align-items: start;
-            padding: 30px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .approach-number {
-            color: var(--subtle);
-            font-size: 12px;
-        }
-
-        .approach-item h3 {
-            font-size: 20px;
-            font-weight: 500;
-        }
-
-        .approach-item p {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        /* =========================================
-           SELECTED WORK
-        ========================================= */
-
-        .work-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-
-        .work-card {
-            padding: 32px;
-            border: 1px solid var(--border);
-            background: linear-gradient(
-                145deg,
-                rgba(255,255,255,0.035),
-                rgba(255,255,255,0.008)
-            );
-            transition: 0.3s;
-        }
-
-        .work-card:hover {
-            border-color: rgba(255,255,255,0.28);
-            transform: translateY(-4px);
-        }
-
-        .work-category {
-            color: #8c95a2;
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .work-card h3 {
-            font-size: 22px;
-            font-weight: 500;
-            margin-top: 22px;
-        }
-
-        .work-card p {
-            color: var(--muted);
-            font-size: 13px;
-            margin-top: 13px;
-            min-height: 65px;
-        }
-
-        .work-link {
-            display: inline-block;
-            color: #e0e4ea;
-            font-size: 12px;
-            margin-top: 24px;
-            border-bottom: 1px solid #777f8b;
-            padding-bottom: 4px;
-        }
-
-        /* =========================================
-           PUBLICATIONS
-        ========================================= */
-
-        .publication {
-            display: flex;
-            justify-content: space-between;
-            gap: 30px;
-            align-items: center;
-            padding: 27px 0;
-            border-top: 1px solid var(--border);
-        }
-
-        .publication:last-child {
-            border-bottom: 1px solid var(--border);
-        }
-
-        .publication h3 {
-            font-size: 17px;
-            font-weight: 500;
-            max-width: 700px;
-        }
-
-        .publication p {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 8px;
-        }
-
-        .publication a {
-            flex-shrink: 0;
-            font-size: 11px;
-            color: #e3e7ec;
-            border: 1px solid var(--border);
-            padding: 10px 15px;
-        }
-
-        .publication a:hover {
-            background: white;
-            color: black;
-        }
-
-        /* =========================================
-           PRINCIPLES
-        ========================================= */
-
-        .principles {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 35px;
-        }
-
-        .principle {
-            border-top: 1px solid rgba(255,255,255,0.35);
-            padding-top: 22px;
-        }
-
-        .principle h3 {
-            font-size: 21px;
-            font-weight: 500;
-            letter-spacing: 1px;
-        }
-
-        .principle p {
-            color: var(--muted);
-            font-size: 13px;
-            margin-top: 14px;
-        }
-
-        /* =========================================
-           CONTACT
-        ========================================= */
-
-        .contact-box {
-            padding: 65px;
-            border: 1px solid var(--border);
-            background:
-                radial-gradient(
-                    ellipse at 100% 0%,
-                    rgba(180,195,215,0.08),
-                    transparent 50%
-                ),
-                var(--surface);
-        }
-
-        .contact-box h2 {
-            font-size: clamp(35px, 6vw, 62px);
-            line-height: 1.15;
-            letter-spacing: -2px;
-            font-weight: 500;
-            max-width: 750px;
-            margin-top: 20px;
-        }
-
-        .contact-box p {
-            color: var(--muted);
-            font-size: 14px;
-            max-width: 560px;
-            margin-top: 22px;
-        }
-
-        .contact-links {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 32px;
-        }
-
-        /* =========================================
-           FOOTER
-        ========================================= */
-
-        footer {
-            padding: 35px 0;
-            border-top: 1px solid var(--border);
-        }
-
-        .footer-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 25px;
-        }
-
-        .footer-copy {
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 22px;
-        }
-
-        .footer-links a {
-            color: #9ba2ad;
-            font-size: 11px;
-        }
-
-        .footer-links a:hover {
-            color: white;
-        }
-
-        /* =========================================
-           ANIMATIONS
-        ========================================= */
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* =========================================
-           RESPONSIVE
-        ========================================= */
-
-        @media (max-width: 850px) {
-
-            .nav-links {
-                gap: 16px;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 35px;
-            }
-
-            .domains-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .approach-item {
-                grid-template-columns: 45px 1fr;
-            }
-
-            .approach-item p {
-                grid-column: 2;
-            }
-        }
-
-        @media (max-width: 650px) {
-
-            .navbar {
-                height: 70px;
-            }
-
-            .menu-toggle {
-                display: block;
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 70px;
-                left: 0;
-                width: 100%;
-                padding: 25px 5%;
-                background: #0c0e12;
-                border-bottom: 1px solid var(--border);
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 22px;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .hero {
-                min-height: 700px;
-            }
-
-            .hero h1 {
-                letter-spacing: -3px;
-            }
-
-            .hero-bottom {
-                font-size: 8px;
-            }
-
-            .section {
-                padding: 85px 0;
-            }
-
-            .domains-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .work-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .principles {
-                grid-template-columns: 1fr;
-            }
-
-            .publication {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .contact-box {
-                padding: 30px 23px;
-            }
-
-            .footer-content {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .footer-links {
-                flex-wrap: wrap;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-            }
-
-            .reveal {
-                opacity: 1;
-                transform: none;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kaalnath Labs | Beyond the Known. Into the Possible.</title>
+
+<meta name="description" content="Kaalnath Labs is an independent engineering and deep-tech R&D initiative exploring Artificial Intelligence, Electronics, Embedded Systems, Computing Architectures, Edge Intelligence and Telecommunications.">
+
+<meta name="keywords" content="Kaalnath Labs, Deep Tech, Engineering Research, Artificial Intelligence, Electronics, Embedded Systems, RISC-V, Edge AI, Telecommunications, Wireless Systems">
+
+<meta name="author" content="Kaalnath Labs">
+
+<meta name="theme-color" content="#08090b">
+
+<link rel="canonical" href="https://kaalnath-labs.github.io/">
+
+<meta property="og:title" content="Kaalnath Labs">
+<meta property="og:description" content="Independent Engineering & Deep-Tech R&D. Research. Innovate. Build.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaalnath-labs.github.io/">
+
+<style>
+
+/* =========================================
+   01. ROOT & RESET
+========================================= */
+
+:root {
+    --bg: #08090b;
+    --bg-soft: #0d0f13;
+    --card: #111419;
+    --card-hover: #171b22;
+
+    --white: #f2f3f5;
+    --silver: #c8cdd5;
+    --muted: #9299a5;
+    --dim: #626b78;
+
+    --border: rgba(255,255,255,0.09);
+    --border-hover: rgba(255,255,255,0.25);
+
+    --width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: min(90%, var(--width));
+    margin: auto;
+}
+
+.section {
+    padding: 115px 0;
+    border-top: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section-heading {
+    max-width: 740px;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -2px;
+    margin-top: 18px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 620px;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   02. BACKGROUND
+========================================= */
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 5%,
+            rgba(145,160,180,0.09),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 5% 60%,
+            rgba(110,125,145,0.045),
+            transparent 35%
+        );
+}
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.12;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 70px 70px;
+}
+
+
+/* =========================================
+   03. NAVIGATION
+========================================= */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: rgba(8,9,11,0.86);
+    backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* LOGO */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+    object-position: center;
+
+    flex-shrink: 0;
+}
+
+.brand-text {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    line-height: 1.4;
+}
+
+.brand-text span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 4px;
+    font-weight: 500;
+}
+
+
+/* NAV LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 11px;
+    color: #aeb4be;
+    transition: color 0.25s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-contact {
+    border: 1px solid var(--border-hover);
+    padding: 11px 18px;
+    color: white !important;
+}
+
+.menu-button {
+    display: none;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--border);
+    padding: 9px 13px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   04. HERO
+========================================= */
+
+.hero {
+    min-height: 850px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 150px 0 110px;
+
+    position: relative;
+}
+
+.hero-content {
+    max-width: 950px;
+}
+
+.hero-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+
+    margin-bottom: 36px;
+}
+
+.hero-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+
+    background: #d7e0e9;
+    box-shadow: 0 0 12px rgba(220,230,240,0.45);
+}
+
+.hero-logo {
+    width: 105px;
+    height: 105px;
+
+    object-fit: contain;
+    object-position: center;
+
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: clamp(57px, 9vw, 108px);
+    line-height: 0.98;
+
+    font-weight: 500;
+    letter-spacing: -6px;
+}
+
+.hero h1 .second-line {
+    display: block;
+    color: #858d99;
+}
+
+.hero-description {
+    color: #a1a8b2;
+    font-size: 15px;
+    line-height: 1.9;
+
+    max-width: 650px;
+    margin-top: 34px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    margin-top: 38px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 22px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+
+    transition: 0.3s;
+}
+
+.button-primary {
+    background: #e8ebef;
+    color: #101216;
+}
+
+.button-primary:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.button-outline {
+    border: 1px solid var(--border-hover);
+    color: var(--white);
+}
+
+.button-outline:hover {
+    background: rgba(255,255,255,0.07);
+    transform: translateY(-3px);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 40px;
+    left: 5%;
+    right: 5%;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--dim);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   05. ABOUT
+========================================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 100px;
+}
+
+.about-title {
+    font-size: 29px;
+    line-height: 1.4;
+    font-weight: 400;
+    letter-spacing: -0.7px;
+
+    margin-top: 22px;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.about-content strong {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.stat-card {
+    padding: 23px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.015);
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   06. RESEARCH DOMAINS
+========================================= */
+
+.domain-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.domain-card {
+    min-height: 230px;
+    padding: 31px;
+
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    background: rgba(255,255,255,0.005);
+
+    transition: 0.35s;
+}
+
+.domain-card:hover {
+    background: var(--card-hover);
+}
+
+.domain-number {
+    color: #7d8794;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.domain-card h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin-top: 35px;
+}
+
+.domain-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   07. ENGINEERING APPROACH
+========================================= */
+
+.approach-list {
+    border-top: 1px solid var(--border);
+}
+
+.approach-item {
+    display: grid;
+    grid-template-columns: 70px 1fr 1.2fr;
+    gap: 35px;
+
+    padding: 30px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.approach-number {
+    color: var(--dim);
+    font-size: 11px;
+}
+
+.approach-item h3 {
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.approach-item p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   08. SELECTED WORK
+========================================= */
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 17px;
+}
+
+.work-card {
+    padding: 34px;
+
+    border: 1px solid var(--border);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.035),
+            rgba(255,255,255,0.005)
+        );
+
+    transition: 0.3s;
+}
+
+.work-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-4px);
+}
+
+.work-category {
+    font-size: 9px;
+    color: #8e98a5;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.work-card h3 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-top: 22px;
+}
+
+.work-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 14px;
+    min-height: 65px;
+}
+
+.work-link {
+    display: inline-block;
+    color: #e2e6eb;
+
+    font-size: 11px;
+    margin-top: 24px;
+
+    border-bottom: 1px solid #747e8a;
+    padding-bottom: 5px;
+}
+
+.work-link:hover {
+    color: white;
+    border-color: white;
+}
+
+
+/* =========================================
+   09. PUBLICATIONS
+========================================= */
+
+.publication-list {
+    border-top: 1px solid var(--border);
+}
+
+.publication {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    padding: 29px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.publication h3 {
+    font-size: 16px;
+    font-weight: 500;
+    max-width: 750px;
+}
+
+.publication p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.publication a {
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+
+    font-size: 10px;
+    white-space: nowrap;
+
+    transition: 0.3s;
+}
+
+.publication a:hover {
+    background: white;
+    color: black;
+}
+
+.publication-note {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   10. PRINCIPLES
+========================================= */
+
+.principles {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 35px;
+}
+
+.principle {
+    border-top: 1px solid rgba(255,255,255,0.35);
+    padding-top: 24px;
+}
+
+.principle h3 {
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.principle p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   11. CONNECT
+========================================= */
+
+.connect-box {
+    padding: 65px;
+
+    border: 1px solid var(--border);
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(180,195,215,0.08),
+            transparent 50%
+        ),
+        var(--card);
+}
+
+.connect-box h2 {
+    max-width: 800px;
+
+    font-size: clamp(35px,6vw,65px);
+    line-height: 1.12;
+
+    letter-spacing: -2px;
+    font-weight: 500;
+
+    margin-top: 20px;
+}
+
+.connect-box p {
+    max-width: 590px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+.connect-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 33px;
+}
+
+
+/* =========================================
+   12. SOCIAL LINKS
+========================================= */
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.social-card {
+    border: 1px solid var(--border);
+    padding: 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    transition: 0.3s;
+}
+
+.social-card:hover {
+    background: var(--card-hover);
+    border-color: var(--border-hover);
+}
+
+.social-card strong {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.social-card span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.social-arrow {
+    color: #aeb7c3;
+    font-size: 17px;
+}
+
+
+/* =========================================
+   13. FOOTER
+========================================= */
+
+footer {
+    padding: 38px 0;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.footer-copy {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-links a {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+
+/* =========================================
+   14. SCROLL TO TOP
+========================================= */
+
+.top-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 900;
+
+    width: 43px;
+    height: 43px;
+
+    border: 1px solid var(--border-hover);
+    background: #111419;
+    color: white;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s;
+}
+
+.top-button.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   15. REVEAL ANIMATIONS
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   16. RESPONSIVE
+========================================= */
+
+@media(max-width:900px) {
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .domain-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .approach-item {
+        grid-template-columns: 45px 1fr;
+    }
+
+    .approach-item p {
+        grid-column: 2;
+    }
+
+}
+
+@media(max-width:680px) {
+
+    .navbar {
+        height: 72px;
+    }
+
+    .brand-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 72px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 27px 5%;
+
+        background: #0b0d11;
+        border-bottom: 1px solid var(--border);
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 21px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 760px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero-logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .hero-bottom {
+        font-size: 7px;
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .domain-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .principles {
+        grid-template-columns: 1fr;
+    }
+
+    .publication {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .connect-box {
+        padding: 32px 24px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+</style>
 </head>
+
 
 <body>
 
-<div class="ambient"></div>
-<div class="grid-overlay"></div>
+<div class="background-glow"></div>
+<div class="background-grid"></div>
 
-<!-- NAVIGATION -->
+
+<!-- =====================================
+     NAVIGATION
+===================================== -->
 
 <header>
-    <div class="container navbar">
 
-        <a href="#home" class="brand" aria-label="Kaalnath Labs home">
+<div class="container navbar">
 
-            <div class="brand-symbol"></div>
+    <a href="#home" class="brand">
 
-            <div class="brand-name">
-                KAALNATH
-                <span>LABS</span>
-            </div>
+        <img
+            src="logo.png"
+            class="brand-logo"
+            alt="Kaalnath Labs Logo"
+        >
 
-        </a>
+        <div class="brand-text">
+            KAALNATH
+            <span>LABS</span>
+        </div>
 
-        <button class="menu-toggle"
-                id="menuToggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false">
-            MENU
-        </button>
+    </a>
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#domains">Research</a></li>
-            <li><a href="#approach">Approach</a></li>
-            <li><a href="#work">Selected Work</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#contact" class="nav-contact">Connect</a></li>
-        </ul>
 
-    </div>
+    <button
+        class="menu-button"
+        id="menuButton"
+        aria-label="Open navigation"
+        aria-expanded="false"
+    >
+        MENU
+    </button>
+
+
+    <ul class="nav-links" id="navLinks">
+
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#connect" class="nav-contact">Connect</a></li>
+
+    </ul>
+
+</div>
+
 </header>
 
 
-<!-- HERO -->
-
 <main>
+
+
+<!-- =====================================
+     HERO
+===================================== -->
 
 <section class="hero" id="home">
 
-    <div class="container">
+<div class="container">
 
-        <div class="hero-content reveal">
+    <div class="hero-content reveal">
 
-            <div class="hero-label">
-                <span class="status-dot"></span>
-                Independent Engineering & Deep-Tech R&D
-            </div>
+        <div class="hero-top">
+            <span class="hero-indicator"></span>
+            Independent Engineering & Deep-Tech R&D
+        </div>
 
-            <h1>
-                Beyond the
-                <span>Known.</span>
+
+        <img
+            src="logo.png"
+            alt="Kaalnath Labs"
+            class="hero-logo"
+        >
+
+
+        <h1>
+            Beyond the Known.
+            <span class="second-line">
                 Into the Possible.
-            </h1>
+            </span>
+        </h1>
 
-            <p class="hero-description">
-                Kaalnath Labs is an independent engineering and
-                research initiative exploring the boundaries of
-                intelligent systems, electronics, computing and
-                connected technologies.
-            </p>
 
-            <div class="hero-actions">
+        <p class="hero-description">
+            Kaalnath Labs is an independent engineering and
+            deep-tech research initiative exploring the
+            intersection of intelligent computation, electronics,
+            embedded systems and connected technologies.
+        </p>
 
-                <a href="#domains" class="button button-primary">
-                    Explore Research →
-                </a>
 
-                <a href="#about" class="button button-secondary">
-                    Discover Kaalnath Labs
-                </a>
+        <div class="hero-actions">
 
-            </div>
+            <a href="#research" class="button button-primary">
+                Explore Research →
+            </a>
+
+            <a href="#about" class="button button-outline">
+                Discover Kaalnath Labs
+            </a>
 
         </div>
 
     </div>
 
-    <div class="hero-bottom">
-        <span>Established January 2025</span>
-        <span>Research · Innovate · Build</span>
-    </div>
+</div>
+
+
+<div class="hero-bottom">
+
+    <span>Established January 2025</span>
+
+    <span>Research · Innovate · Build</span>
+
+</div>
 
 </section>
 
 
-<!-- ABOUT -->
+
+<!-- =====================================
+     ABOUT
+===================================== -->
 
 <section class="section" id="about">
 
-    <div class="container">
+<div class="container">
 
-        <div class="about-grid">
+    <div class="about-grid">
 
-            <div class="about-side reveal">
+        <div class="reveal">
 
-                <span class="eyebrow">01 / About</span>
+            <span class="eyebrow">01 / About Kaalnath Labs</span>
 
-                <h3>
-                    An independent pursuit of engineering,
-                    research and technological exploration.
-                </h3>
+            <h2 class="about-title">
+                Independent thinking.
+                Interdisciplinary engineering.
+                Purposeful research.
+            </h2>
 
-            </div>
+        </div>
 
-            <div class="about-copy reveal">
 
-                <p>
-                    Founded in <strong>January 2025</strong>,
-                    <strong>Kaalnath Labs</strong> is an independent
-                    engineering and deep-tech R&D initiative focused
-                    on investigating and developing ideas across
-                    interconnected technology disciplines.
-                </p>
+        <div class="about-content reveal">
 
-                <p>
-                    Beginning with software engineering and
-                    intelligent applications, its research direction
-                    has expanded into Artificial Intelligence,
-                    Electronics, Embedded Systems, Computing
-                    Architectures, Edge Intelligence and
-                    Telecommunications.
-                </p>
+            <p>
+                Founded in <strong>January 2025</strong>,
+                <strong>Kaalnath Labs</strong> is an independent
+                engineering and deep-tech R&D initiative focused
+                on exploring ideas and developing technical work
+                across interconnected engineering disciplines.
+            </p>
 
-                <p>
-                    The initiative explores the relationship between
-                    hardware, software, computation and connectivity.
-                    Its work combines technical investigation,
-                    architectural thinking, experimentation and
-                    independent development.
-                </p>
+            <p>
+                Beginning with software engineering and
+                intelligent applications, its research direction
+                has expanded into Artificial Intelligence,
+                Electronics, Embedded Systems, Computing
+                Architectures, Edge Intelligence and
+                Telecommunications.
+            </p>
 
-                <p>
-                    Rather than limiting research to a single
-                    technology category, Kaalnath Labs approaches
-                    engineering as an interconnected discipline,
-                    where individual components contribute to
-                    larger and more capable systems.
-                </p>
+            <p>
+                The initiative investigates the relationship
+                between hardware, software, computation and
+                connectivity. Its work encompasses architectural
+                exploration, technical investigation,
+                experimentation and independent development.
+            </p>
 
-                <div class="about-facts">
+            <p>
+                Kaalnath Labs approaches engineering from a
+                system-level perspective, recognizing that
+                meaningful technological development often
+                emerges through the integration of different
+                disciplines.
+            </p>
 
-                    <div class="fact">
-                        <strong>2025</strong>
-                        <span>Year established</span>
-                    </div>
 
-                    <div class="fact">
-                        <strong>Independent</strong>
-                        <span>Research initiative</span>
-                    </div>
+            <div class="about-stats">
 
+                <div class="stat-card">
+                    <strong>2025</strong>
+                    <span>Established</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>Independent</strong>
+                    <span>R&D Initiative</span>
                 </div>
 
             </div>
@@ -981,413 +1194,509 @@
 
     </div>
 
+</div>
+
 </section>
 
 
-<!-- RESEARCH DOMAINS -->
 
-<section class="section" id="domains">
+<!-- =====================================
+     RESEARCH
+===================================== -->
 
-    <div class="container">
+<section class="section" id="research">
 
-        <div class="section-heading reveal">
+<div class="container">
 
-            <span class="eyebrow">02 / Research Domains</span>
+    <div class="section-heading reveal">
 
-            <h2>
-                Exploring interconnected
-                engineering disciplines.
-            </h2>
+        <span class="eyebrow">02 / Research & Engineering</span>
 
-            <p>
-                Our areas of investigation span intelligent
-                computation, electronic systems and the
-                infrastructure that connects them.
-            </p>
+        <h2>
+            Exploring the technologies
+            shaping tomorrow's systems.
+        </h2>
 
-        </div>
-
-        <div class="domains-grid">
-
-            <article class="domain-card reveal">
-                <span class="domain-number">01 / AI</span>
-                <h3>Artificial Intelligence</h3>
-                <p>
-                    Intelligent applications, multi-agent systems,
-                    model orchestration and structured information
-                    processing.
-                </p>
-            </article>
-
-            <article class="domain-card reveal">
-                <span class="domain-number">02 / ELECTRONICS</span>
-                <h3>Electronics & Embedded Systems</h3>
-                <p>
-                    Microcontrollers, electronic interfaces,
-                    sensing systems and hardware-level development.
-                </p>
-            </article>
-
-            <article class="domain-card reveal">
-                <span class="domain-number">03 / COMPUTING</span>
-                <h3>Computing Architectures</h3>
-                <p>
-                    Processor fundamentals, computer architecture,
-                    RISC-V and resource-efficient computation.
-                </p>
-            </article>
-
-            <article class="domain-card reveal">
-                <span class="domain-number">04 / EDGE</span>
-                <h3>Edge Intelligence</h3>
-                <p>
-                    Local inference, embedded intelligence and
-                    computation under hardware and resource
-                    constraints.
-                </p>
-            </article>
-
-            <article class="domain-card reveal">
-                <span class="domain-number">05 / TELECOMMUNICATIONS</span>
-                <h3>Telecommunications & Wireless Systems</h3>
-                <p>
-                    Network architectures, intelligent telecom
-                    systems, wireless communication and
-                    emerging network technologies.
-                </p>
-            </article>
-
-            <article class="domain-card reveal">
-                <span class="domain-number">06 / SIGNALS</span>
-                <h3>Signal Processing & Sensing</h3>
-                <p>
-                    Electronic sensing, signal interpretation,
-                    measurement systems and data-driven analysis.
-                </p>
-            </article>
-
-            <article class="domain-card reveal">
-                <span class="domain-number">07 / SOFTWARE</span>
-                <h3>Software & Infrastructure</h3>
-                <p>
-                    Software architecture, development systems,
-                    application infrastructure and integration.
-                </p>
-            </article>
-
-            <article class="domain-card reveal">
-                <span class="domain-number">08 / SYSTEMS</span>
-                <h3>Systems Engineering</h3>
-                <p>
-                    Hardware-software integration, system design,
-                    architectural investigation and validation.
-                </p>
-            </article>
-
-            <article class="domain-card reveal">
-                <span class="domain-number">09 / RESEARCH</span>
-                <h3>Experimental Development</h3>
-                <p>
-                    Technical exploration, prototyping,
-                    implementation studies and independent
-                    engineering research.
-                </p>
-            </article>
-
-        </div>
+        <p>
+            Our research interests span intelligent computation,
+            electronic systems, computing architectures and
+            next-generation connectivity.
+        </p>
 
     </div>
 
+
+    <div class="domain-grid">
+
+
+        <article class="domain-card reveal">
+
+            <span class="domain-number">01 / AI SYSTEMS</span>
+
+            <h3>Artificial Intelligence</h3>
+
+            <p>
+                Intelligent applications, multi-agent architectures,
+                model orchestration and information processing.
+            </p>
+
+        </article>
+
+
+        <article class="domain-card reveal">
+
+            <span class="domain-number">02 / ELECTRONICS</span>
+
+            <h3>Electronics & Embedded Systems</h3>
+
+            <p>
+                Microcontrollers, electronic interfaces,
+                embedded development and hardware-level systems.
+            </p>
+
+        </article>
+
+
+        <article class="domain-card reveal">
+
+            <span class="domain-number">03 / ARCHITECTURE</span>
+
+            <h3>Computing Architectures</h3>
+
+            <p>
+                Processor fundamentals, RISC-V, computer
+                architecture and resource-efficient computation.
+            </p>
+
+        </article>
+
+
+        <article class="domain-card reveal">
+
+            <span class="domain-number">04 / EDGE COMPUTING</span>
+
+            <h3>Edge Intelligence</h3>
+
+            <p>
+                Local inference, embedded intelligence and
+                computation under resource constraints.
+            </p>
+
+        </article>
+
+
+        <article class="domain-card reveal">
+
+            <span class="domain-number">05 / CONNECTIVITY</span>
+
+            <h3>Telecommunications & Wireless Systems</h3>
+
+            <p>
+                Network architectures, wireless communication,
+                intelligent telecom systems and emerging networks.
+            </p>
+
+        </article>
+
+
+        <article class="domain-card reveal">
+
+            <span class="domain-number">06 / SIGNALS</span>
+
+            <h3>Signal Processing & Sensing</h3>
+
+            <p>
+                Electronic sensing, signal interpretation,
+                measurement systems and data-driven analysis.
+            </p>
+
+        </article>
+
+
+        <article class="domain-card reveal">
+
+            <span class="domain-number">07 / SOFTWARE</span>
+
+            <h3>Software & Infrastructure</h3>
+
+            <p>
+                Software architecture, application infrastructure,
+                development systems and integration.
+            </p>
+
+        </article>
+
+
+        <article class="domain-card reveal">
+
+            <span class="domain-number">08 / SYSTEMS</span>
+
+            <h3>Systems Engineering</h3>
+
+            <p>
+                Hardware-software integration, system design,
+                architectural investigation and validation.
+            </p>
+
+        </article>
+
+
+        <article class="domain-card reveal">
+
+            <span class="domain-number">09 / EXPERIMENTATION</span>
+
+            <h3>Experimental Development</h3>
+
+            <p>
+                Technical exploration, prototyping,
+                implementation studies and independent research.
+            </p>
+
+        </article>
+
+
+    </div>
+
+</div>
+
 </section>
 
 
-<!-- APPROACH -->
+
+<!-- =====================================
+     APPROACH
+===================================== -->
 
 <section class="section" id="approach">
 
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading reveal">
+    <div class="section-heading reveal">
 
-            <span class="eyebrow">03 / Engineering Approach</span>
+        <span class="eyebrow">03 / Engineering Approach</span>
 
-            <h2>
-                From technical foundations
-                to experimental implementation.
-            </h2>
+        <h2>
+            From understanding
+            to implementation.
+        </h2>
+
+        <p>
+            A structured approach to investigating engineering
+            challenges and exploring possible solutions.
+        </p>
+
+    </div>
+
+
+    <div class="approach-list">
+
+
+        <div class="approach-item reveal">
+
+            <span class="approach-number">01</span>
+
+            <h3>Investigate</h3>
 
             <p>
-                Engineering requires more than an idea.
-                It requires understanding, investigation,
-                structured development and evaluation.
+                Study technical fundamentals, identify problems
+                and examine existing engineering approaches.
             </p>
 
         </div>
 
-        <div class="approach-list">
 
-            <div class="approach-item reveal">
-                <span class="approach-number">01</span>
-                <h3>Investigate</h3>
-                <p>
-                    Study the fundamentals, understand the problem
-                    and examine existing technologies and
-                    engineering approaches.
-                </p>
-            </div>
+        <div class="approach-item reveal">
 
-            <div class="approach-item reveal">
-                <span class="approach-number">02</span>
-                <h3>Architect</h3>
-                <p>
-                    Develop system-level perspectives, define
-                    components and explore how different
-                    technologies can work together.
-                </p>
-            </div>
+            <span class="approach-number">02</span>
 
-            <div class="approach-item reveal">
-                <span class="approach-number">03</span>
-                <h3>Develop</h3>
-                <p>
-                    Translate concepts into software,
-                    experimental implementations, prototypes
-                    and engineering projects.
-                </p>
-            </div>
+            <h3>Architect</h3>
 
-            <div class="approach-item reveal">
-                <span class="approach-number">04</span>
-                <h3>Evaluate</h3>
-                <p>
-                    Examine system behaviour, identify limitations
-                    and use observations to improve technical
-                    understanding and implementation.
-                </p>
-            </div>
+            <p>
+                Develop system-level perspectives, define
+                components and investigate possible integrations.
+            </p>
 
         </div>
 
+
+        <div class="approach-item reveal">
+
+            <span class="approach-number">03</span>
+
+            <h3>Develop</h3>
+
+            <p>
+                Translate concepts into software,
+                experimental implementations and prototypes.
+            </p>
+
+        </div>
+
+
+        <div class="approach-item reveal">
+
+            <span class="approach-number">04</span>
+
+            <h3>Evaluate</h3>
+
+            <p>
+                Examine system behaviour, understand limitations
+                and improve implementations through testing.
+            </p>
+
+        </div>
+
+
     </div>
+
+</div>
 
 </section>
 
 
-<!-- SELECTED WORK -->
+
+<!-- =====================================
+     PROJECTS
+===================================== -->
 
 <section class="section" id="work">
 
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading reveal">
+    <div class="section-heading reveal">
 
-            <span class="eyebrow">04 / Selected Work</span>
+        <span class="eyebrow">04 / Selected Engineering Work</span>
 
-            <h2>
-                Ideas explored through
-                independent engineering.
-            </h2>
+        <h2>
+            Research and ideas
+            expressed through engineering.
+        </h2>
 
-            <p>
-                Selected projects and technical work from the
-                broader independent engineering journey.
-                Project descriptions reflect their individual
-                development contexts.
-            </p>
-
-        </div>
-
-        <div class="work-grid">
-
-            <article class="work-card reveal">
-
-                <span class="work-category">
-                    Artificial Intelligence · Research
-                </span>
-
-                <h3>ZEQUI AI</h3>
-
-                <p>
-                    An AI-powered application exploring writing
-                    assistance, document interaction, research
-                    support and multi-provider model integration.
-                </p>
-
-                <a class="work-link"
-                   href="https://github.com/nachiketnarkhede/ZEQUI-AI-"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Explore Repository ↗
-                </a>
-
-            </article>
-
-
-            <article class="work-card reveal">
-
-                <span class="work-category">
-                    AI Systems · Research Publication
-                </span>
-
-                <h3>ORCHESTRA-X</h3>
-
-                <p>
-                    Research into resilient multi-LLM orchestration,
-                    provider coordination and structural
-                    information retrieval.
-                </p>
-
-                <a class="work-link"
-                   href="https://doi.org/10.5281/zenodo.24627866"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Read Research ↗
-                </a>
-
-            </article>
-
-
-            <article class="work-card reveal">
-
-                <span class="work-category">
-                    Telecommunications · Research
-                </span>
-
-                <h3>LTM-Based 5G Operations</h3>
-
-                <p>
-                    A human-supervised conceptual framework
-                    exploring multi-agent coordination for
-                    intelligent 5G network operations.
-                </p>
-
-                <a class="work-link"
-                   href="https://doi.org/10.5281/zenodo.24685807"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Read Research ↗
-                </a>
-
-            </article>
-
-
-            <article class="work-card reveal">
-
-                <span class="work-category">
-                    Embedded Systems · Electronics
-                </span>
-
-                <h3>ESP32SignalGuard</h3>
-
-                <p>
-                    An embedded systems project exploring
-                    ultrasonic measurement, signal timing
-                    and measurement reliability using ESP32.
-                </p>
-
-                <a class="work-link"
-                   href="https://github.com/nachiketnarkhede/ESP32-SignalGuard"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Explore Repository ↗
-                </a>
-
-            </article>
-
-
-            <article class="work-card reveal">
-
-                <span class="work-category">
-                    Edge Computing · Machine Learning
-                </span>
-
-                <h3>EdgeMind</h3>
-
-                <p>
-                    An experimental machine-learning project
-                    investigating lightweight classification
-                    using temperature and vibration data.
-                </p>
-
-                <a class="work-link"
-                   href="https://github.com/nachiketnarkhede"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Explore Engineering Work ↗
-                </a>
-
-            </article>
-
-
-            <article class="work-card reveal">
-
-                <span class="work-category">
-                    Software · Systems
-                </span>
-
-                <h3>Additional Engineering Work</h3>
-
-                <p>
-                    Further explorations across software systems,
-                    computing, electronics and independent
-                    technical development.
-                </p>
-
-                <a class="work-link"
-                   href="https://github.com/nachiketnarkhede"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    View GitHub Profile ↗
-                </a>
-
-            </article>
-
-        </div>
+        <p>
+            Selected projects and research contributions from
+            the broader independent engineering journey.
+            Each project retains its own development context.
+        </p>
 
     </div>
+
+
+    <div class="work-grid">
+
+
+        <article class="work-card reveal">
+
+            <span class="work-category">
+                Artificial Intelligence
+            </span>
+
+            <h3>ZEQUI AI</h3>
+
+            <p>
+                An AI-powered application exploring writing
+                assistance, document interaction, research
+                support and multi-provider model integration.
+            </p>
+
+            <a
+                class="work-link"
+                href="https://github.com/nachiketnarkhede/ZEQUI-AI-"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Explore Repository ↗
+            </a>
+
+        </article>
+
+
+        <article class="work-card reveal">
+
+            <span class="work-category">
+                AI Systems Research
+            </span>
+
+            <h3>ORCHESTRA-X</h3>
+
+            <p>
+                Research into resilient multi-LLM orchestration,
+                provider coordination and structural
+                information retrieval.
+            </p>
+
+            <a
+                class="work-link"
+                href="https://doi.org/10.5281/zenodo.24627866"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Read Research ↗
+            </a>
+
+        </article>
+
+
+        <article class="work-card reveal">
+
+            <span class="work-category">
+                Telecommunications Research
+            </span>
+
+            <h3>LTM-Based 5G Operations</h3>
+
+            <p>
+                A human-supervised conceptual framework
+                investigating multi-agent coordination
+                for intelligent 5G network operations.
+            </p>
+
+            <a
+                class="work-link"
+                href="https://doi.org/10.5281/zenodo.24685807"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Read Research ↗
+            </a>
+
+        </article>
+
+
+        <article class="work-card reveal">
+
+            <span class="work-category">
+                Embedded Systems
+            </span>
+
+            <h3>ESP32SignalGuard</h3>
+
+            <p>
+                An embedded systems project investigating
+                ultrasonic measurement, signal timing and
+                measurement reliability using ESP32.
+            </p>
+
+            <a
+                class="work-link"
+                href="https://github.com/nachiketnarkhede/ESP32-SignalGuard"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Explore Repository ↗
+            </a>
+
+        </article>
+
+
+        <article class="work-card reveal">
+
+            <span class="work-category">
+                Edge Intelligence
+            </span>
+
+            <h3>EdgeMind</h3>
+
+            <p>
+                An experimental machine-learning project
+                exploring lightweight classification using
+                temperature and vibration data.
+            </p>
+
+            <a
+                class="work-link"
+                href="https://github.com/nachiketnarkhede"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Explore Engineering Work ↗
+            </a>
+
+        </article>
+
+
+        <article class="work-card reveal">
+
+            <span class="work-category">
+                Software & Systems
+            </span>
+
+            <h3>Additional Engineering Work</h3>
+
+            <p>
+                Further technical explorations across
+                software systems, computing, electronics
+                and independent development.
+            </p>
+
+            <a
+                class="work-link"
+                href="https://github.com/nachiketnarkhede"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                View GitHub Profile ↗
+            </a>
+
+        </article>
+
+
+    </div>
+
+</div>
 
 </section>
 
 
-<!-- PUBLICATIONS -->
+
+<!-- =====================================
+     PUBLICATIONS
+===================================== -->
 
 <section class="section" id="publications">
 
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading reveal">
+    <div class="section-heading reveal">
 
-            <span class="eyebrow">05 / Research Publications</span>
+        <span class="eyebrow">05 / Research Publications</span>
 
-            <h2>
-                Documenting technical
-                investigation and ideas.
-            </h2>
+        <h2>
+            Documenting technical
+            investigation and ideas.
+        </h2>
 
-            <p>
-                Research work and conceptual frameworks
-                developed through independent investigation.
-            </p>
+        <p>
+            Selected independent research contributions
+            and conceptual engineering frameworks.
+        </p>
 
-        </div>
+    </div>
+
+
+    <div class="publication-list">
 
 
         <div class="publication reveal">
 
             <div>
+
                 <h3>
-                    ORCHESTRA-X: Resilient Multi-LLM Orchestration
-                    and Structural Information Retrieval
+                    ORCHESTRA-X: Resilient Multi-LLM
+                    Orchestration and Structural
+                    Information Retrieval
                 </h3>
 
                 <p>
                     Version 1.3 · November 2026 · Zenodo
                 </p>
+
             </div>
 
-            <a href="https://doi.org/10.5281/zenodo.24627866"
-               target="_blank"
-               rel="noopener noreferrer">
+            <a
+                href="https://doi.org/10.5281/zenodo.24627866"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
                 View Publication ↗
             </a>
 
@@ -1397,235 +1706,415 @@
         <div class="publication reveal">
 
             <div>
+
                 <h3>
-                    LTM-Based Multi-Agent Orchestration for
-                    Intelligent 5G Network Operations:
+                    LTM-Based Multi-Agent Orchestration
+                    for Intelligent 5G Network Operations:
                     A Human-Supervised Framework
                 </h3>
 
                 <p>
                     Version 1.0 · November 2026 · Zenodo
                 </p>
+
             </div>
 
-            <a href="https://doi.org/10.5281/zenodo.24685807"
-               target="_blank"
-               rel="noopener noreferrer">
+            <a
+                href="https://doi.org/10.5281/zenodo.24685807"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
                 View Publication ↗
             </a>
 
         </div>
 
-        <p style="color:var(--muted);font-size:11px;margin-top:18px;">
-            Publications are independent research contributions.
-            Their inclusion does not imply peer review or
-            commercial deployment.
-        </p>
 
     </div>
+
+    <p class="publication-note">
+        These publications represent independent research
+        contributions. Their inclusion does not imply
+        peer review or commercial deployment.
+    </p>
+
+</div>
 
 </section>
 
 
-<!-- PHILOSOPHY -->
+
+<!-- =====================================
+     PHILOSOPHY
+===================================== -->
 
 <section class="section">
 
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading reveal">
+    <div class="section-heading reveal">
 
-            <span class="eyebrow">06 / Our Philosophy</span>
+        <span class="eyebrow">06 / Our Philosophy</span>
 
-            <h2>
-                A foundation built on curiosity
-                and purposeful engineering.
-            </h2>
-
-        </div>
-
-        <div class="principles">
-
-            <div class="principle reveal">
-                <h3>RESEARCH.</h3>
-                <p>
-                    Investigate problems, understand technical
-                    foundations and explore possibilities
-                    through independent inquiry.
-                </p>
-            </div>
-
-            <div class="principle reveal">
-                <h3>INNOVATE.</h3>
-                <p>
-                    Question established approaches and
-                    examine alternative ways of solving
-                    engineering challenges.
-                </p>
-            </div>
-
-            <div class="principle reveal">
-                <h3>BUILD.</h3>
-                <p>
-                    Transform ideas into experimental systems,
-                    implementations and practical engineering work.
-                </p>
-            </div>
-
-        </div>
+        <h2>
+            A foundation built on curiosity,
+            knowledge and purposeful engineering.
+        </h2>
 
     </div>
 
-</section>
+
+    <div class="principles">
 
 
-<!-- CONTACT -->
+        <div class="principle reveal">
 
-<section class="section" id="contact">
-
-    <div class="container">
-
-        <div class="contact-box reveal">
-
-            <span class="eyebrow">07 / Connect</span>
-
-            <h2>
-                Exploring technology.
-                Engineering what comes next.
-            </h2>
+            <h3>RESEARCH.</h3>
 
             <p>
-                Follow the work, explore the research
-                repositories or connect for technical
-                discussions and potential collaborations.
+                Investigate problems, understand technical
+                foundations and explore possibilities
+                through independent inquiry.
             </p>
 
-            <div class="contact-links">
+        </div>
 
-                <a class="button button-primary"
-                   href="https://github.com/nachiketnarkhede"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    GitHub ↗
-                </a>
 
-                <a class="button button-secondary"
-                   href="https://www.linkedin.com/in/nachiket-narkhede/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    LinkedIn ↗
-                </a>
+        <div class="principle reveal">
 
-                <a class="button button-secondary"
-                   href="https://ardhanarishwara-systems.github.io/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Ardhanarishwara Systems ↗
-                </a>
+            <h3>INNOVATE.</h3>
 
-            </div>
+            <p>
+                Question established approaches and
+                investigate alternative perspectives
+                on engineering challenges.
+            </p>
+
+        </div>
+
+
+        <div class="principle reveal">
+
+            <h3>BUILD.</h3>
+
+            <p>
+                Transform ideas into experimental systems,
+                prototypes and practical implementations.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================
+     CONNECT
+===================================== -->
+
+<section class="section" id="connect">
+
+<div class="container">
+
+    <div class="connect-box reveal">
+
+        <span class="eyebrow">07 / Connect With Us</span>
+
+        <h2>
+            Exploring technology.
+            Engineering what comes next.
+        </h2>
+
+        <p>
+            Explore our engineering work, follow our
+            research direction and connect for technical
+            discussions and potential collaborations.
+        </p>
+
+
+        <div class="connect-buttons">
+
+            <a
+                class="button button-primary"
+                href="https://github.com/Kaalnath-Labs"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Kaalnath Labs GitHub ↗
+            </a>
+
+
+            <a
+                class="button button-outline"
+                href="https://www.linkedin.com/company/kaalnath-labs/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Kaalnath Labs LinkedIn ↗
+            </a>
+
+        </div>
+
+
+        <div class="social-grid">
+
+
+            <a
+                class="social-card"
+                href="https://www.linkedin.com/in/nachiket-narkhede/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <div>
+
+                    <strong>Personal LinkedIn</strong>
+
+                    <span>Connect with the founder and researcher</span>
+
+                </div>
+
+                <span class="social-arrow">↗</span>
+
+            </a>
+
+
+            <a
+                class="social-card"
+                href="https://github.com/nachiketnarkhede"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <div>
+
+                    <strong>Personal GitHub</strong>
+
+                    <span>Explore engineering projects and repositories</span>
+
+                </div>
+
+                <span class="social-arrow">↗</span>
+
+            </a>
+
+
+            <a
+                class="social-card"
+                href="https://github.com/Kaalnath-Labs"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <div>
+
+                    <strong>Kaalnath Labs GitHub</strong>
+
+                    <span>Explore the research organisation</span>
+
+                </div>
+
+                <span class="social-arrow">↗</span>
+
+            </a>
+
+
+            <a
+                class="social-card"
+                href="https://www.linkedin.com/company/kaalnath-labs/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <div>
+
+                    <strong>Kaalnath Labs LinkedIn</strong>
+
+                    <span>Follow organisational updates</span>
+
+                </div>
+
+                <span class="social-arrow">↗</span>
+
+            </a>
+
+
+            <a
+                class="social-card"
+                href="https://ardhanarishwara-systems.github.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <div>
+
+                    <strong>Ardhanarishwara Systems</strong>
+
+                    <span>Explore a separate R&D initiative</span>
+
+                </div>
+
+                <span class="social-arrow">↗</span>
+
+            </a>
+
 
         </div>
 
     </div>
 
+</div>
+
 </section>
+
 
 </main>
 
 
-<!-- FOOTER -->
+
+<!-- =====================================
+     FOOTER
+===================================== -->
 
 <footer>
 
-    <div class="container footer-content">
+<div class="container footer-content">
 
-        <div>
-            <a href="#home" class="brand">
-                <div class="brand-symbol"></div>
 
-                <div class="brand-name">
-                    KAALNATH
-                    <span>LABS</span>
-                </div>
-            </a>
+    <div>
 
-            <p class="footer-copy" style="margin-top:14px;">
-                © <span id="year"></span> Kaalnath Labs.
-                Independent Engineering & Deep-Tech R&D.
-            </p>
-        </div>
+        <a href="#home" class="brand">
 
-        <div class="footer-links">
+            <img
+                src="logo.png"
+                class="brand-logo"
+                alt="Kaalnath Labs Logo"
+            >
 
-            <a href="#about">About</a>
+            <div class="brand-text">
+                KAALNATH
+                <span>LABS</span>
+            </div>
 
-            <a href="#domains">Research</a>
+        </a>
 
-            <a href="https://github.com/nachiketnarkhede"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub
-            </a>
 
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/"
-               target="_blank"
-               rel="noopener noreferrer">
-                LinkedIn
-            </a>
-
-        </div>
+        <p class="footer-copy">
+            © <span id="year"></span> Kaalnath Labs.
+            Independent Engineering & Deep-Tech R&D.
+        </p>
 
     </div>
+
+
+    <div class="footer-links">
+
+        <a href="#about">About</a>
+
+        <a href="#research">Research</a>
+
+        <a href="#work">Projects</a>
+
+        <a href="https://www.linkedin.com/company/kaalnath-labs/"
+           target="_blank"
+           rel="noopener noreferrer">
+            LinkedIn
+        </a>
+
+        <a href="https://github.com/Kaalnath-Labs"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub
+        </a>
+
+    </div>
+
+
+</div>
 
 </footer>
 
 
-<!-- JAVASCRIPT -->
+
+<!-- BACK TO TOP -->
+
+<button
+    class="top-button"
+    id="topButton"
+    aria-label="Back to top"
+>
+    ↑
+</button>
+
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
 
 <script>
 
-    // Automatically update copyright year
+/* COPYRIGHT YEAR */
 
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
 
-    // Mobile navigation
+/* MOBILE NAVIGATION */
 
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+const menuButton =
+    document.getElementById("menuButton");
 
-    menuToggle.addEventListener("click", () => {
+const navLinks =
+    document.getElementById("navLinks");
 
-        const isOpen = navLinks.classList.toggle("active");
 
-        menuToggle.setAttribute("aria-expanded", isOpen);
+menuButton.addEventListener("click", () => {
+
+    const open =
+        navLinks.classList.toggle("active");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+});
+
+
+/* CLOSE MOBILE MENU */
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("active");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
 
     });
 
-
-    // Close mobile menu after selecting a section
-
-    document.querySelectorAll(".nav-links a").forEach(link => {
-
-        link.addEventListener("click", () => {
-
-            navLinks.classList.remove("active");
-            menuToggle.setAttribute("aria-expanded", "false");
-
-        });
-
-    });
+});
 
 
-    // Scroll reveal animations
+/* SCROLL REVEAL */
 
-    const revealElements = document.querySelectorAll(".reveal");
+const revealElements =
+    document.querySelectorAll(".reveal");
 
-    if ("IntersectionObserver" in window) {
 
-        const observer = new IntersectionObserver((entries, obs) => {
+if ("IntersectionObserver" in window) {
+
+    const observer =
+        new IntersectionObserver((entries, obs) => {
 
             entries.forEach(entry => {
 
@@ -1643,17 +2132,54 @@
             threshold: 0.12
         });
 
-        revealElements.forEach(element => {
-            observer.observe(element);
-        });
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+
+        element.classList.add("visible");
+
+    });
+
+}
+
+
+/* BACK TO TOP */
+
+const topButton =
+    document.getElementById("topButton");
+
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 450) {
+
+        topButton.classList.add("visible");
 
     } else {
 
-        revealElements.forEach(element => {
-            element.classList.add("visible");
-        });
+        topButton.classList.remove("visible");
 
     }
+
+});
+
+
+topButton.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
 
 </script>
 
