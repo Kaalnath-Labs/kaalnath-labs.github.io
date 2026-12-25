@@ -10,7 +10,7 @@
 
 [![Website](https://img.shields.io/badge/Official_Website-Visit-FFFFFF?style=for-the-badge&logo=googlechrome&logoColor=black)](https://kaalnath-labs.github.io/)
 [![GitHub](https://img.shields.io/badge/GitHub-Explore-181717?style=for-the-badge&logo=github)](https://github.com/nachiketnarkhede)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/nachiket-narkhede/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/company/kaalnath-labs/)
 
 `ESTABLISHED JANUARY 2025` · `INDEPENDENT R&D`
 
