@@ -8,7 +8,7 @@
 
 **INDEPENDENT ENGINEERING & DEEP-TECH R&D**
 
-[![Website](https://img.shields.io/badge/Official_Website-Visit-FFFFFF?style=for-the-badge&logo=googlechrome&logoColor=black)](https://kaalnath-labs.github.io/)
+[![Website](https://img.shields.io/badge/Official_Website-Visit-FFFFFF?style=for-the-badge&logo=googlechrome&logoColor=black)](https://kaalnathlabs.github.io/)
 [![GitHub](https://img.shields.io/badge/GitHub-Explore-181717?style=for-the-badge&logo=github)](https://github.com/nachiketnarkhede)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/nachiket-narkhede/)
 
